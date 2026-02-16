@@ -55,7 +55,7 @@ func TestSpace_Put(t *testing.T) {
 
 	signer := testSigner()
 	s, _ := f.client.Space(testSpaceID, WithSigner(signer))
-	resp, err := s.Put(nil, "", )
+	resp, err := s.Put(nil, "")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -82,7 +82,9 @@ func TestMakeUrnUUIDFrom(t *testing.T) {
 }
 
 func TestMakeUrnUUID_Unique(t *testing.T) {
-	if MakeUrnUUID() == MakeUrnUUID() {
+	a := MakeUrnUUID()
+	b := MakeUrnUUID()
+	if a == b {
 		t.Fatal("expected unique")
 	}
 }

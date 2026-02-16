@@ -22,20 +22,19 @@ func BuildSignatureString(method, path string, created, expires int64, keyID str
 	if includeHeaders == nil {
 		includeHeaders = defaultIncludeHeaders
 	}
+	values := map[string]string{
+		"(created)":        fmt.Sprintf("%d", created),
+		"(expires)":        fmt.Sprintf("%d", expires),
+		"(key-id)":         keyID,
+		"(request-target)": fmt.Sprintf("%s %s", strings.ToLower(method), path),
+	}
 	parts := make([]string, 0, len(includeHeaders))
 	for _, h := range includeHeaders {
-		switch h {
-		case "(created)":
-			parts = append(parts, fmt.Sprintf("(created): %d", created))
-		case "(expires)":
-			parts = append(parts, fmt.Sprintf("(expires): %d", expires))
-		case "(key-id)":
-			parts = append(parts, fmt.Sprintf("(key-id): %s", keyID))
-		case "(request-target)":
-			parts = append(parts, fmt.Sprintf("(request-target): %s %s", strings.ToLower(method), path))
-		default:
+		v, ok := values[h]
+		if !ok {
 			return "", fmt.Errorf("unsupported pseudo-header: %q", h)
 		}
+		parts = append(parts, fmt.Sprintf("%s: %s", h, v))
 	}
 	return strings.Join(parts, "\n"), nil
 }
